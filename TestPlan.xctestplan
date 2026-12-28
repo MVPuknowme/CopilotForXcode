@@ -60,6 +60,13 @@
     {
       "target" : {
         "containerPath" : "container:Tool",
+        "identifier" : "GitHelperTests",
+        "name" : "GitHelperTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Tool",
         "identifier" : "GitHubCopilotServiceTests",
         "name" : "GitHubCopilotServiceTests"
       }

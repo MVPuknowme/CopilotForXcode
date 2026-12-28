@@ -299,11 +299,8 @@ export class TerminalAddon implements ITerminalAddon {
      * Remove OSC escape sequences from text
      */
     private removeOscSequences(text: string): string {
-        // Remove basic OSC sequences
-        let filteredText = text.replace(/\u001b\]\d+;[^\u0007\u001b]*[\u0007\u001b\\]/g, '');
-        
-        // More comprehensive approach for nested sequences
-        return filteredText.replace(/\u001b\][^\u0007\u001b]*(?:\u0007|\u001b\\)/g, '');
+        // OSC ends with BEL or a two-byte ST (ESC followed by a backslash).
+        return text.replace(/\u001b\][^\u0007\u001b]*(?:\u0007|\u001b\\)/g, '');
     };
 
     /**

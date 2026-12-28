@@ -1,5 +1,5 @@
 // api.ts - Public API for external use
-import { initDiffEditor, updateDiffContent, getEditor, setEditorTheme, updateDiffStats } from './monaco-diff-editor';
+import { initDiffEditor, updateDiffContent, getEditor, setEditorTheme } from './monaco-diff-editor';
 import { updateFileMetadata } from './ui-controller';
 import * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
 
@@ -69,9 +69,6 @@ const DiffViewer: DiffViewerAPI = {
         
         // Update file metadata and UI
         updateFileMetadata(path, status);
-
-        // Update diff stats
-        updateDiffStats();
     },
     
     /**

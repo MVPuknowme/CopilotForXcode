@@ -722,10 +722,12 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
+				"$(SRCROOT)/Server/node_modules/@github/copilot-language-server-darwin-arm64/copilot-language-server-arm64",
+				"$(SRCROOT)/Server/node_modules/@github/copilot-language-server-darwin-x64/copilot-language-server",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "export PATH=/usr/local/bin:/opt/homebrew/bin:$PATH\n\nnpm -C Server install --force\ncp Server/node_modules/@github/copilot-language-server-darwin-arm64/copilot-language-server Server/node_modules/@github/copilot-language-server-darwin-arm64/copilot-language-server-arm64\n\necho \"Build and copy webview js/html files as the bundle resources\"\nnpm -C Server run build\nmkdir -p \"${BUILT_PRODUCTS_DIR}/${CONTENTS_FOLDER_PATH}/Resources/webViewDist\"\ncp -R Server/dist/* \"${BUILT_PRODUCTS_DIR}/${CONTENTS_FOLDER_PATH}/Resources/webViewDist/\"\n";
+			shellScript = "exec /bin/bash \"$SRCROOT/Script/build-server.sh\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

@@ -149,6 +149,7 @@ actor ExtensionServiceLauncher {
         
         // Implement a retry mechanism with exponential backoff
         Task {
+            defer { self.isLaunching = false }
             var retryCount = 0
             let maxRetries = 3
             var success = false
@@ -229,8 +230,6 @@ actor ExtensionServiceLauncher {
                     Logger.communicationBridge.info("Failed to launch extension service after \(maxRetries) attempts")
                 }
             }
-            
-            self.isLaunching = true
         }
     }
 }

@@ -4,7 +4,8 @@
   "description": "Package for downloading @github/copilot-language-server",
   "private": true,
   "scripts": {
-    "build": "webpack"
+    "build": "webpack",
+    "test": "node --test tests/*.test.cjs"
   },
   "dependencies": {
     "@github/copilot-language-server": "1.465.5",

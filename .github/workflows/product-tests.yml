@@ -1,0 +1,38 @@
+name: Product tests
+on:
+  push:
+    branches: [main, 'codex/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: products-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Server/package-lock.json
+      - name: Build and verify products and run the shared test plan
+        run: bash Script/test-products.sh
+      - name: Preserve XCTest results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xctest-results
+          path: build/product-tests.*/
+          if-no-files-found: ignore
+          retention-days: 7

@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-Requires Node installed and `npm` available on your system path, e.g.
+Use Node 24 and make `npm` available on your system path, e.g.
 
 ```sh
 sudo ln -s `which npm` /usr/local/bin
@@ -68,7 +68,30 @@ Looks like SwiftUI Previews are not very happy with Objective-C packages when ru
 
 ## Unit Tests
 
-To run unit tests, just run test from the `Copilot for Xcode` target.
+On a Mac with Xcode 26 and Node 24, run `bash Script/test-products.sh` from the
+repository root. The script builds the Debug host, embedded service, bridge,
+helper, editor extension and sandboxed test client without installing or
+signing the app. It checks the built bundles, runs the web view tests and
+executes the shared test plan. Look in `build/product-tests.*/` for the
+XCTest result bundle and summary. You can also run the plan in Xcode from
+the `Copilot for Xcode` scheme.
+
+To check the Swift manifests and test plan without building the app, run
+`python3 Script/verify-products.py` with Swift on your path. To test just
+the terminal and diff viewer on macOS or Linux, run
+
+```sh
+cd Server
+npm ci --force --ignore-scripts --no-audit --no-fund
+npm test
+npm run build
+```
+
+The lockfile includes both Apple Silicon and Intel server binaries. The
+install needs `--force` because npm checks each package against the current
+host CPU. These tests use simulated WebKit message handlers. Testing actual
+Xcode permissions, signing in and requesting completions requires a Mac
+with the extension enabled.
 
 For new tests, they should be added to the `TestPlan.xctestplan`.
 

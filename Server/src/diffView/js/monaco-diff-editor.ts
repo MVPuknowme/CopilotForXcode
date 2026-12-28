@@ -81,6 +81,9 @@ function initDiffEditor(
                 editorOptions
             );
             
+            // Monaco computes diffs asynchronously, including after later model edits.
+            diffEditor.onDidUpdateDiff(updateDiffStats);
+
             // Add resize handling
             setupResizeHandling();
 
@@ -151,11 +154,7 @@ function updateModels(originalContent: string, modifiedContent: string): void {
                 modified: modifiedModel,
             });
 
-            // Add timeout to give Monaco time to calculate diffs
-            setTimeout(() => {
-                updateDiffStats();
-                adjustContainerHeight();
-            }, 100); // 100ms delay allows diff calculation to complete
+            adjustContainerHeight();
         }
     } catch (error) {
         console.error("Error updating models:", error);
@@ -203,14 +202,13 @@ function calculateLineDifferences(): { additions: number, deletions: number } {
     let additions = 0;
     let deletions = 0;
     const lineChanges = diffEditor.getLineChanges();
-    console.log(">>> Line Changes:", lineChanges);
     if (lineChanges) {
         for (const change of lineChanges) {
-            console.log(change);
-            if (change.originalEndLineNumber >= change.originalStartLineNumber) {
+            // An end line of zero marks the empty side, even when the start is also zero.
+            if (change.originalEndLineNumber > 0 && change.originalEndLineNumber >= change.originalStartLineNumber) {
                 deletions += change.originalEndLineNumber - change.originalStartLineNumber + 1;
             }
-            if (change.modifiedEndLineNumber >= change.modifiedStartLineNumber) {
+            if (change.modifiedEndLineNumber > 0 && change.modifiedEndLineNumber >= change.modifiedStartLineNumber) {
                 additions += change.modifiedEndLineNumber - change.modifiedStartLineNumber + 1;
             }
         }
