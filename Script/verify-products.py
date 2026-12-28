@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import platform
 import plistlib
 import subprocess
 import xml.etree.ElementTree as ET
@@ -77,7 +78,14 @@ def check_products(products):
         for suffix, arch in (("", "x86_64"), ("-arm64", "arm64")):
             server = bundle / "Contents/Resources" / ("copilot-language-server" + suffix)
             executable(server)
-            subprocess.run(["lipo", "-verify_arch", arch, str(server)], check=True)
+            subprocess.run(["lipo", str(server), "-verify_arch", arch], check=True)
+    # Launch only the executable selected by SystemUtils on this Mac. No sign-in.
+    suffix = "-arm64" if platform.machine() == "arm64" else ""
+    native = service / "Contents/Resources" / ("copilot-language-server" + suffix)
+    expected = json.loads((ROOT / "Server/package.json").read_text())["dependencies"]["@github/copilot-language-server"]
+    version = subprocess.check_output([str(native), "--version"], text=True, timeout=20).strip()
+    require(version == expected, f"Expected language server {expected}, found {version}")
+    print(f"Native language server {version} on {platform.machine()}.")
     assets = service / "Contents/Resources/webViewDist"
     for resource in ("terminal/terminal.js", "terminal/terminal.html", "diffView/diffView.js",
                      "diffView/diffView.html", "diffView/css/style.css"):

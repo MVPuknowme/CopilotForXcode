@@ -57,7 +57,7 @@ To build the application locally, follow these steps:
    cd ./Script
    sh ./uninstall-app.sh    # Remove any previous installation
    rm -rf ../build          # Clean the build directory
-   sh ./localbuild-app.sh   # Build a fresh copy of the app
+   bash ./localbuild-app.sh # Archive and export using local signing settings
    ```
 
 2. After successful build, the application will be available in the build directory. Copy `GitHub Copilot for Xcode.app` to your Applications folder to test it locally.

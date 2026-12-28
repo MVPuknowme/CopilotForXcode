@@ -4,9 +4,10 @@ import Logger
 
 class AppDelegate: NSObject, NSApplicationDelegate {}
 
-let bundleIdentifierBase = Bundle(url: Bundle.main.bundleURL.appendingPathComponent(
-    "GitHub Copilot For Xcode Extension.app"
-))?.object(forInfoDictionaryKey: "BUNDLE_IDENTIFIER_BASE") as? String ?? "com.github.CopilotForXcode"
+let extensionServiceURL = Bundle.main.bundleURL.appendingPathComponent(
+    "GitHub Copilot for Xcode Extension.app"
+)
+let bundleIdentifierBase = Bundle(url: extensionServiceURL)?.object(forInfoDictionaryKey: "BUNDLE_IDENTIFIER_BASE") as? String ?? "com.github.CopilotForXcode"
 
 let serviceIdentifier = bundleIdentifierBase + ".CommunicationBridge"
 let appDelegate = AppDelegate()
